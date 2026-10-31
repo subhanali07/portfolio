@@ -17,6 +17,7 @@ const Projects = () => {
       description:"A URL shortener(takes a long link and converts it to short link)",
       stack:["Python","FastAPI","Pydantic","React","Tailwind CSS"],
       repolink:"https://github.com/subhanali07/shawty",
+      demo:"https://shawty-peach.vercel.app"
 
     },
     {
