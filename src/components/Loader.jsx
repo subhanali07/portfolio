@@ -26,6 +26,8 @@ const Loader = ({ onFinish }) => {
 
   useEffect(() => {
     if (!fadeOut) return;
+    window.__portfolioReady = true;
+    window.dispatchEvent(new CustomEvent("portfolio:ready"));
     const remove = setTimeout(() => {
       setVisible(false);
       if (onFinish) onFinish();

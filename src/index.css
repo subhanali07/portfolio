@@ -4,6 +4,265 @@
 body{
     background-color:#f8d69f;
 }
+#root {
+  isolation: isolate;
+  min-height: 100vh;
+}
+.portfolio-content-layer {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+}
+.three-scene-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.three-scene-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+.three-scene-layer canvas {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.notebook-page p + p {
+  margin-top: 1rem;
+}
+html.three-scene-active .notebook-page {
+  --fs: clamp(22px, 1.7vw, 30px);
+  --lh: calc(var(--fs) * 1.7);
+  --notebook-rule-offset: 0.67;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  align-self: start;
+  height: fit-content;
+  width: 100%;
+  padding:
+    var(--lh)
+    calc(var(--lh) * 1.2)
+    calc(var(--lh) * 2)
+    calc(var(--lh) * 2.4);
+  min-height: calc(var(--lh) * 9);
+  max-width: 100%;
+  border: 1px solid rgb(26 26 26 / 25%);
+  border-radius: calc(var(--fs) * 0.1);
+  background-color: #fffdf7;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(var(--lh) - 1px),
+      #b9cfe3 calc(var(--lh) - 1px) var(--lh)
+    ),
+    linear-gradient(
+      to right,
+      transparent calc(var(--lh) * 1.7),
+      #ff7a4d calc(var(--lh) * 1.7) calc(var(--lh) * 1.7 + var(--fs) * 0.08),
+      transparent calc(var(--lh) * 1.7 + var(--fs) * 0.08)
+    ),
+    repeating-linear-gradient(
+      37deg,
+      rgb(124 105 68 / 3%) 0 calc(var(--fs) * 0.04),
+      transparent calc(var(--fs) * 0.04) calc(var(--fs) * 0.16)
+    ),
+    radial-gradient(
+      ellipse at center,
+      #fffdf7 55%,
+      rgb(218 195 145 / 16%) 100%
+    );
+  box-shadow:
+    0 calc(var(--fs) * 0.42) calc(var(--fs) * 0.75) rgb(60 30 0 / 18%),
+    0 1px 0 rgb(0 0 0 / 8%);
+  line-height: var(--lh);
+  font-size: var(--fs);
+  background-position:
+    0 calc(var(--lh) * var(--notebook-rule-offset)),
+    0 0,
+    0 0,
+    0 0;
+}
+html.three-scene-active .notebook-page > * {
+  position: relative;
+  z-index: 2;
+}
+html.three-scene-active .notebook-page p {
+  margin: 0;
+  font-size: var(--fs);
+  line-height: var(--lh);
+}
+html.three-scene-active .notebook-page p + p {
+  margin-top: var(--lh);
+}
+html.three-scene-active .notebook-page::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto 0 0;
+  width: calc(var(--lh) * 1.6);
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at calc(var(--lh) * 0.8) calc(var(--lh) * 0.8),
+      #f8d69f 0 calc(var(--lh) * 0.2),
+      rgb(26 26 26 / 20%) calc(var(--lh) * 0.2) calc(var(--lh) * 0.22),
+      rgb(255 255 255 / 75%) calc(var(--lh) * 0.22) calc(var(--lh) * 0.24),
+      transparent calc(var(--lh) * 0.24)
+    ),
+    radial-gradient(
+      circle at calc(var(--lh) * 0.8) 50%,
+      #f8d69f 0 calc(var(--lh) * 0.2),
+      rgb(26 26 26 / 20%) calc(var(--lh) * 0.2) calc(var(--lh) * 0.22),
+      rgb(255 255 255 / 75%) calc(var(--lh) * 0.22) calc(var(--lh) * 0.24),
+      transparent calc(var(--lh) * 0.24)
+    ),
+    radial-gradient(
+      circle at calc(var(--lh) * 0.8) calc(100% - var(--lh) * 0.8),
+      #f8d69f 0 calc(var(--lh) * 0.2),
+      rgb(26 26 26 / 20%) calc(var(--lh) * 0.2) calc(var(--lh) * 0.22),
+      rgb(255 255 255 / 75%) calc(var(--lh) * 0.22) calc(var(--lh) * 0.24),
+      transparent calc(var(--lh) * 0.24)
+    );
+}
+html.three-scene-active .notebook-page::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  border-radius: inherit;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgb(70 56 34 / 35%) 0 calc(var(--fs) * 0.04),
+      transparent calc(var(--fs) * 0.04) calc(var(--fs) * 0.16)
+    );
+}
+html.three-scene-active .notebook-page__name {
+  display: inline-block;
+  line-height: 0;
+  vertical-align: baseline;
+  white-space: nowrap;
+  overflow: visible;
+  font-size: calc(var(--fs) * 1.9);
+}
+@media (min-width: 1620px) and (max-width: 1764px) {
+  html.three-scene-active .notebook-page {
+    --notebook-rule-offset: 0.645;
+  }
+}
+@media (min-width: 1765px) {
+  html.three-scene-active .notebook-page {
+    --notebook-rule-offset: 0.63;
+  }
+}
+html.three-scene-active .three-scene-layer::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 42% 34% at 72% 62%,
+    rgb(255 252 238 / 58%) 0%,
+    rgb(255 243 210 / 18%) 58%,
+    transparent 100%
+  );
+}
+.three-scene-hover-label {
+  position: fixed;
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  max-width: 16rem;
+  padding: 0.35rem 0.65rem;
+  border: 3px solid #1a1a1a;
+  border-radius: 0.5rem;
+  background: #fffdf7;
+  color: #1a1a1a;
+  box-shadow: 4px 4px 0 #1a1a1a;
+  font-family: "Caveat", cursive;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.05;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -140%) rotate(-1deg);
+  transition: opacity 120ms ease-out;
+}
+.three-scene-hover-label small {
+  font-family: "Space Mono", monospace;
+  font-size: 0.6rem;
+  font-weight: 400;
+}
+.three-scene-hover-label.is-visible {
+  opacity: 1;
+}
+.three-scene-keyboard-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+.three-scene-keyboard-nav a {
+  position: fixed;
+  top: 1rem;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.three-scene-keyboard-nav a:focus-visible {
+  z-index: 60;
+  left: 1rem;
+  width: auto;
+  height: auto;
+  padding: 0.75rem 1rem;
+  border: 3px solid #1a1a1a;
+  border-radius: 0.5rem;
+  background: #fff8ef;
+  color: #1a1a1a;
+  pointer-events: auto;
+  outline: 3px solid #ff9f5a;
+  outline-offset: 3px;
+}
+@media (min-width: 1024px) {
+  html.three-scene-active {
+    overflow-x: clip;
+  }
+  html.three-scene-active [data-desktop-doodles] {
+    display: none;
+  }
+}
+@media (min-width: 1024px) {
+  html.three-scene-active .notebook-page {
+    overflow: visible;
+  }
+}
+@media (max-width: 1023px) {
+  body {
+    overflow-x: clip;
+  }
+}
+* {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
 html {
   scroll-behavior: smooth;
 }
@@ -73,4 +332,53 @@ section {
   cursor: url('https://cdn.cursors-4u.net/previews/paper-airplane-19477b19-32.webp') 32 32, auto !important;
 }
 /* End www.Cursors-4U.com Code */
+
+@keyframes doodle-float {
+  0%, 100% { translate: 0 0; rotate: var(--rotate-from, -3deg); }
+  50% { translate: 0 -10px; rotate: calc(var(--rotate-from, -3deg) * -1); }
+}
+
+@keyframes doodle-wobble {
+  0%, 100% { rotate: -2deg; }
+  50% { rotate: 2deg; }
+}
+
+@keyframes doodle-blink {
+  0%, 92%, 100% { scale: 1 1; }
+  96% { scale: 1 0.08; }
+}
+
+@keyframes doodle-press-jitter {
+  0%, 100% { rotate: 0deg; }
+  25% { rotate: -2deg; }
+  75% { rotate: 2deg; }
+}
+
+.animate-doodle-float {
+  animation: doodle-float var(--float-duration, 5s) ease-in-out var(--float-delay, 0s) infinite;
+}
+
+.animate-doodle-wobble {
+  animation: doodle-wobble 1.8s ease-in-out infinite;
+}
+
+.animate-doodle-blink {
+  animation: doodle-blink 4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.press-jitter:active {
+  animation: doodle-press-jitter 180ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
 
