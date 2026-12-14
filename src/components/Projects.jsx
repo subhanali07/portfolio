@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Reveal from "./Reveal";
 import useLockBodyScroll from "../lib/useLockBodyScroll";
-import portfolioss from "../assets/portfolioss.png";
-import screenshot from "../assets/screenshot.png";
-import image from "../assets/image.png";
-import img1 from "../assets/img1.png";
-import daniportfolio from "../assets/daniportfolio.png";
-import webos from "../assets/webos.png";
+import portfolioss from "../assets/portfolioss.webp";
+import screenshot from "../assets/screenshot.webp";
+import image from "../assets/image.webp";
+import img1 from "../assets/img1.webp";
+import daniportfolio from "../assets/daniportfolio.webp";
+import webos from "../assets/webos.webp";
 
 const dispatchProjectHover = (id) => {
   window.dispatchEvent(

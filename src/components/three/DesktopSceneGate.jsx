@@ -20,6 +20,15 @@ const supportsWebGL = () => {
   }
 };
 
+const scheduleIdle = (task) => {
+  if (typeof window.requestIdleCallback === "function") {
+    const id = window.requestIdleCallback(task, { timeout: 2500 });
+    return () => window.cancelIdleCallback(id);
+  }
+  const id = window.setTimeout(task, 600);
+  return () => window.clearTimeout(id);
+};
+
 const DesktopSceneGate = () => {
   const [Scene, setScene] = useState(null);
 
@@ -36,10 +45,13 @@ const DesktopSceneGate = () => {
     const root = document.documentElement;
     let disposed = false;
     let requestId = 0;
+    let cancelPending = () => {};
 
     const updateScene = () => {
       requestId += 1;
       const currentRequestId = requestId;
+      cancelPending();
+      cancelPending = () => {};
 
       if (!media.matches || !supportsWebGL()) {
         setScene(null);
@@ -48,19 +60,25 @@ const DesktopSceneGate = () => {
       }
 
       root.classList.add("three-scene-active");
-      import("./PortfolioScene.jsx")
-        .then((module) => {
-          if (!disposed && currentRequestId === requestId && media.matches) {
-            setScene(() => module.default);
-          }
-        })
-        .catch((error) => {
-          if (!disposed && currentRequestId === requestId) {
-            console.error("Could not load the desktop 3D scene.", error);
-            setScene(null);
-            root.classList.remove("three-scene-active");
-          }
-        });
+      cancelPending = scheduleIdle(() => {
+        cancelPending = () => {};
+        if (disposed || currentRequestId !== requestId || !media.matches) {
+          return;
+        }
+        import("./PortfolioScene.jsx")
+          .then((module) => {
+            if (!disposed && currentRequestId === requestId && media.matches) {
+              setScene(() => module.default);
+            }
+          })
+          .catch((error) => {
+            if (!disposed && currentRequestId === requestId) {
+              console.error("Could not load the desktop 3D scene.", error);
+              setScene(null);
+              root.classList.remove("three-scene-active");
+            }
+          });
+      });
     };
 
     updateScene();
@@ -69,6 +87,7 @@ const DesktopSceneGate = () => {
     return () => {
       disposed = true;
       requestId += 1;
+      cancelPending();
       media.removeEventListener("change", updateScene);
       root.classList.remove("three-scene-active");
     };

@@ -1,9 +1,9 @@
-import daniportfolio from "../../../assets/daniportfolio.png";
-import image from "../../../assets/image.png";
-import img1 from "../../../assets/img1.png";
-import portfolioss from "../../../assets/portfolioss.png";
-import screenshot from "../../../assets/screenshot.png";
-import webos from "../../../assets/webos.png";
+import daniportfolio from "../../../assets/daniportfolio.webp";
+import image from "../../../assets/image.webp";
+import img1 from "../../../assets/img1.webp";
+import portfolioss from "../../../assets/portfolioss.webp";
+import screenshot from "../../../assets/screenshot.webp";
+import webos from "../../../assets/webos.webp";
 
 const degrees = (value) => (value * Math.PI) / 180;
 

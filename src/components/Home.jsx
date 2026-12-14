@@ -1,8 +1,5 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import TypewriterComponent from "typewriter-effect";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import {
   motion,
   useReducedMotion,
@@ -21,8 +18,6 @@ import radio from "../assets/radio.svg";
 import idk from "../assets/idk.svg";
 import scrolldown from "../assets/scrolldown.svg";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
-
 const Home = () => {
   const heroRef = useRef(null);
   const doodleRef = useRef(null);
@@ -30,55 +25,75 @@ const Home = () => {
   const { scrollY } = useScroll();
   const scrollOpacity = useTransform(scrollY, [0, 200], [1, 0]);
 
-  useGSAP(
-    () => {
-      const media = gsap.matchMedia();
-      media.add(
-        "(min-width:1024px) and (pointer:fine) and (prefers-reduced-motion:no-preference)",
-        () => {
-          if (document.documentElement.classList.contains("three-scene-active")) {
-            return;
-          }
-          const heroSection = doodleRef.current.closest("#home");
-          gsap.utils.toArray("[data-parallax]", doodleRef.current).forEach((item) => {
-            const speed = Number(item.dataset.speed);
-            gsap.to(item, {
-              y: () => -window.innerHeight * speed,
-              ease: "none",
-              scrollTrigger: {
-                trigger: heroSection,
-                start: "top top",
-                end: "bottom top",
-                scrub: 1,
-              },
+  useEffect(() => {
+    if (shouldReduceMotion) return undefined;
+    let disposed = false;
+    let revert = () => {};
+    const timer = window.setTimeout(async () => {
+      try {
+        const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+          import("gsap"),
+          import("gsap/ScrollTrigger"),
+        ]);
+        if (disposed) return;
+        gsap.registerPlugin(ScrollTrigger);
+        const media = gsap.matchMedia();
+        media.add(
+          "(min-width:1024px) and (pointer:fine) and (prefers-reduced-motion:no-preference)",
+          () => {
+            if (
+              document.documentElement.classList.contains("three-scene-active") ||
+              !doodleRef.current
+            ) {
+              return;
+            }
+            const heroSection = doodleRef.current.closest("#home");
+            gsap.utils.toArray("[data-parallax]", doodleRef.current).forEach((item) => {
+              const speed = Number(item.dataset.speed);
+              gsap.to(item, {
+                y: () => -window.innerHeight * speed,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: heroSection,
+                  start: "top top",
+                  end: "bottom top",
+                  scrub: 1,
+                },
+              });
             });
-          });
-        },
-      );
-      media.add(
-        "(max-width:1023px) and (prefers-reduced-motion:no-preference)",
-        () => {
-          gsap.utils.toArray("[data-m-parallax]").forEach((item) => {
-            const speed = Number(item.dataset.mParallax);
-            const section = item.closest("section, footer") || heroRef.current;
-            gsap.to(item, {
-              y: () => Math.max(-24, Math.min(24, -speed * 24)),
-              x: () => Math.max(-8, Math.min(8, speed * 8)),
-              ease: "none",
-              scrollTrigger: {
-                trigger: section,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 0.6,
-              },
+          },
+        );
+        media.add(
+          "(max-width:1023px) and (prefers-reduced-motion:no-preference)",
+          () => {
+            gsap.utils.toArray("[data-m-parallax]").forEach((item) => {
+              const speed = Number(item.dataset.mParallax);
+              const section = item.closest("section, footer") || heroRef.current;
+              gsap.to(item, {
+                y: () => Math.max(-24, Math.min(24, -speed * 24)),
+                x: () => Math.max(-8, Math.min(8, speed * 8)),
+                ease: "none",
+                scrollTrigger: {
+                  trigger: section,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: 0.6,
+                },
+              });
             });
-          });
-        },
-      );
-      return () => media.revert();
-    },
-    { scope: heroRef },
-  );
+          },
+        );
+        revert = () => media.revert();
+      } catch (error) {
+        console.error("Could not start the doodle parallax.", error);
+      }
+    }, 400);
+    return () => {
+      disposed = true;
+      window.clearTimeout(timer);
+      revert();
+    };
+  }, [shouldReduceMotion]);
 
   const floatStyle = (duration, delay, rotate) => ({
     "--float-duration": `${duration}s`,

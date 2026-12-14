@@ -103,7 +103,13 @@ const About = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-10 lg:mb-16">
           <div className="md:col-span- flex justify-start">
             <div className="relative  border-[3px] border-ink rounded-lg shadow-[6px_6px_0px_0px_#1a1a1a] size-70 lg:size-110  2xl:mt-10 flex items-center justify-center text-6xl -rotate-3deg">
-              <img src={StrollingDoodle} alt="" aria-hidden="true" />
+              <img
+                src={StrollingDoodle}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </div>
           <NotebookPage className="about-intro-paper font-mono md:col-span-2 text-xl 2xl:text-xl 2xl:mt-10 leading-relaxed text-ink w-full">
